@@ -538,11 +538,11 @@
   },
   "nature20-census": {
    "file": "CA.nature20.census.json",
-   "passed": false,
-   "seats_tv": 0.2371,
-   "share_diff": 0.0064,
-   "moves_per_chain": 312000,
-   "attempt": 2
+   "passed": true,
+   "seats_tv": 0.0814,
+   "share_diff": 0.0081,
+   "moves_per_chain": 624000,
+   "attempt": 3
   },
   "school20-census": {
    "file": "CA.school20.census.json",
@@ -555,10 +555,10 @@
   "huc20-census": {
    "file": "CA.huc20.census.json",
    "passed": false,
-   "seats_tv": 0.4249,
-   "share_diff": 0.0112,
-   "moves_per_chain": 156000,
-   "attempt": 1
+   "seats_tv": 0.1103,
+   "share_diff": 0.0157,
+   "moves_per_chain": 624000,
+   "attempt": 3
   },
   "town20-census": {
    "file": "CA.town20.census.json",
@@ -994,19 +994,19 @@
   },
   "nature20-census": {
    "file": "FL.nature20.census.json",
-   "passed": false,
-   "seats_tv": 0.2671,
-   "share_diff": 0.0134,
-   "moves_per_chain": 84000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0901,
+   "share_diff": 0.0046,
+   "moves_per_chain": 1248000,
+   "attempt": 5
   },
   "huc20-census": {
    "file": "FL.huc20.census.json",
-   "passed": false,
-   "seats_tv": 0.1843,
-   "share_diff": 0.0056,
-   "moves_per_chain": 84000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0796,
+   "share_diff": 0.0094,
+   "moves_per_chain": 168000,
+   "attempt": 2
   },
   "town20-census": {
    "file": "FL.town20.census.json",
@@ -1108,19 +1108,19 @@
   },
   "school20-census": {
    "file": "GA.school20.census.json",
-   "passed": false,
-   "seats_tv": 0.0316,
-   "share_diff": 0.0129,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0197,
+   "share_diff": 0.0045,
+   "moves_per_chain": 100000,
+   "attempt": 2
   },
   "nature20-census": {
    "file": "GA.nature20.census.json",
-   "passed": false,
-   "seats_tv": 0.1392,
-   "share_diff": 0.0112,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0363,
+   "share_diff": 0.0079,
+   "moves_per_chain": 100000,
+   "attempt": 2
   },
   "town20-census": {
    "file": "GA.town20.census.json",
@@ -1132,11 +1132,11 @@
   },
   "huc20-census": {
    "file": "GA.huc20.census.json",
-   "passed": false,
-   "seats_tv": 0.0542,
-   "share_diff": 0.0131,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0201,
+   "share_diff": 0.0068,
+   "moves_per_chain": 100000,
+   "attempt": 2
   }
  },
  "HI": {
@@ -1556,19 +1556,19 @@
   },
   "zip20-census": {
    "file": "IL.zip20.census.json",
-   "passed": false,
-   "seats_tv": 0.0704,
-   "share_diff": 0.0122,
-   "moves_per_chain": 51000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0199,
+   "share_diff": 0.0023,
+   "moves_per_chain": 204000,
+   "attempt": 3
   },
   "nature20-census": {
    "file": "IL.nature20.census.json",
-   "passed": false,
-   "seats_tv": 0.0704,
-   "share_diff": 0.012,
-   "moves_per_chain": 51000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0332,
+   "share_diff": 0.0051,
+   "moves_per_chain": 102000,
+   "attempt": 2
   },
   "school20-census": {
    "file": "IL.school20.census.json",
@@ -1580,11 +1580,11 @@
   },
   "huc20-census": {
    "file": "IL.huc20.census.json",
-   "passed": false,
-   "seats_tv": 0.0757,
-   "share_diff": 0.0163,
-   "moves_per_chain": 51000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0484,
+   "share_diff": 0.0059,
+   "moves_per_chain": 102000,
+   "attempt": 2
   },
   "town20-census": {
    "file": "IL.town20.census.json",
@@ -1914,11 +1914,11 @@
   },
   "nature20-census": {
    "file": "KY.nature20.census.json",
-   "passed": false,
-   "seats_tv": 0.025,
-   "share_diff": 0.0105,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0054,
+   "share_diff": 0.0031,
+   "moves_per_chain": 100000,
+   "attempt": 2
   },
   "town20-census": {
    "file": "KY.town20.census.json",
@@ -2142,11 +2142,11 @@
   },
   "nature20-census": {
    "file": "MA.nature20.census.json",
-   "passed": false,
-   "seats_tv": 0.0004,
-   "share_diff": 0.0136,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0002,
+   "share_diff": 0.0063,
+   "moves_per_chain": 100000,
+   "attempt": 2
   },
   "school20-census": {
    "file": "MA.school20.census.json",
@@ -2256,11 +2256,11 @@
   },
   "school20-census": {
    "file": "MD.school20.census.json",
-   "passed": false,
-   "seats_tv": 0.1292,
-   "share_diff": 0.0156,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0039,
+   "share_diff": 0.0007,
+   "moves_per_chain": 100000,
+   "attempt": 2
   },
   "nature20-census": {
    "file": "MD.nature20.census.json",
@@ -2272,11 +2272,11 @@
   },
   "huc20-census": {
    "file": "MD.huc20.census.json",
-   "passed": false,
-   "seats_tv": 0.06,
-   "share_diff": 0.0114,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.041,
+   "share_diff": 0.0054,
+   "moves_per_chain": 100000,
+   "attempt": 2
   }
  },
  "ME": {
@@ -2590,11 +2590,11 @@
   },
   "nature20-census": {
    "file": "MN.nature20.census.json",
-   "passed": false,
-   "seats_tv": 0.0508,
-   "share_diff": 0.0103,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0168,
+   "share_diff": 0.0017,
+   "moves_per_chain": 100000,
+   "attempt": 2
   },
   "school20-census": {
    "file": "MN.school20.census.json",
@@ -3494,11 +3494,11 @@
   },
   "zip20-census": {
    "file": "NJ.zip20.census.json",
-   "passed": false,
-   "seats_tv": 0.0748,
-   "share_diff": 0.0213,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0422,
+   "share_diff": 0.002,
+   "moves_per_chain": 100000,
+   "attempt": 2
   },
   "town20-census": {
    "file": "NJ.town20.census.json",
@@ -3844,19 +3844,19 @@
   },
   "nature20-census": {
    "file": "NY.nature20.census.json",
-   "passed": false,
-   "seats_tv": 0.0427,
-   "share_diff": 0.0154,
-   "moves_per_chain": 78000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.037,
+   "share_diff": 0.007,
+   "moves_per_chain": 312000,
+   "attempt": 3
   },
   "huc20-census": {
    "file": "NY.huc20.census.json",
-   "passed": false,
-   "seats_tv": 0.0932,
-   "share_diff": 0.0122,
-   "moves_per_chain": 78000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0265,
+   "share_diff": 0.0023,
+   "moves_per_chain": 156000,
+   "attempt": 2
   },
   "town20-census": {
    "file": "NY.town20.census.json",
@@ -3966,11 +3966,11 @@
   },
   "huc20-census": {
    "file": "OH.huc20.census.json",
-   "passed": false,
-   "seats_tv": 0.06,
-   "share_diff": 0.0148,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0431,
+   "share_diff": 0.0036,
+   "moves_per_chain": 100000,
+   "attempt": 2
   },
   "school20-census": {
    "file": "OH.school20.census.json",
@@ -3982,11 +3982,11 @@
   },
   "town20-census": {
    "file": "OH.town20.census.json",
-   "passed": false,
-   "seats_tv": 0.0602,
-   "share_diff": 0.0157,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0286,
+   "share_diff": 0.0046,
+   "moves_per_chain": 100000,
+   "attempt": 2
   }
  },
  "OK": {
@@ -4300,19 +4300,19 @@
   },
   "huc20-census": {
    "file": "PA.huc20.census.json",
-   "passed": false,
-   "seats_tv": 0.0196,
-   "share_diff": 0.0116,
-   "moves_per_chain": 51000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0197,
+   "share_diff": 0.0076,
+   "moves_per_chain": 204000,
+   "attempt": 3
   },
   "nature20-census": {
    "file": "PA.nature20.census.json",
-   "passed": false,
-   "seats_tv": 0.0324,
-   "share_diff": 0.0119,
-   "moves_per_chain": 51000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0257,
+   "share_diff": 0.0035,
+   "moves_per_chain": 204000,
+   "attempt": 3
   },
   "town20-census": {
    "file": "PA.town20.census.json",
@@ -4324,11 +4324,11 @@
   },
   "school20-census": {
    "file": "PA.school20.census.json",
-   "passed": false,
-   "seats_tv": 0.0345,
-   "share_diff": 0.011,
-   "moves_per_chain": 51000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0231,
+   "share_diff": 0.0036,
+   "moves_per_chain": 102000,
+   "attempt": 2
   }
  },
  "RI": {
@@ -4870,11 +4870,11 @@
   },
   "nature20-census": {
    "file": "TX.nature20.census.json",
-   "passed": false,
-   "seats_tv": 0.1195,
-   "share_diff": 0.0141,
-   "moves_per_chain": 114000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0365,
+   "share_diff": 0.0051,
+   "moves_per_chain": 228000,
+   "attempt": 2
   },
   "school20-census": {
    "file": "TX.school20.census.json",
@@ -5114,11 +5114,11 @@
   },
   "nature20-census": {
    "file": "VA.nature20.census.json",
-   "passed": false,
-   "seats_tv": 0.136,
-   "share_diff": 0.0147,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0558,
+   "share_diff": 0.0042,
+   "moves_per_chain": 100000,
+   "attempt": 2
   },
   "huc20-census": {
    "file": "VA.huc20.census.json",
@@ -5342,19 +5342,19 @@
   },
   "nature20-census": {
    "file": "WA.nature20.census.json",
-   "passed": false,
-   "seats_tv": 0.0444,
-   "share_diff": 0.0131,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0384,
+   "share_diff": 0.004,
+   "moves_per_chain": 100000,
+   "attempt": 2
   },
   "huc20-census": {
    "file": "WA.huc20.census.json",
-   "passed": false,
-   "seats_tv": 0.124,
-   "share_diff": 0.0087,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0172,
+   "share_diff": 0.0049,
+   "moves_per_chain": 100000,
+   "attempt": 2
   }
  },
  "WI": {
@@ -5440,11 +5440,11 @@
   },
   "nature20-census": {
    "file": "WI.nature20.census.json",
-   "passed": false,
-   "seats_tv": 0.1074,
-   "share_diff": 0.0098,
-   "moves_per_chain": 50000,
-   "attempt": 1
+   "passed": true,
+   "seats_tv": 0.0106,
+   "share_diff": 0.0016,
+   "moves_per_chain": 100000,
+   "attempt": 2
   },
   "town20-census": {
    "file": "WI.town20.census.json",
