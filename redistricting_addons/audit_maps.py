@@ -22,7 +22,8 @@ import numpy as np
 from .ensemble import ROOT, contiguous, load_state
 
 SOURCES = {"plans": ROOT / "site" / "data" / "plans", "sci": ROOT / "site" / "data" / "sci" / "districts",
-           "ensembles": ROOT / "site" / "data" / "ensembles" / "maps"}
+           "ensembles": ROOT / "site" / "data" / "ensembles" / "maps",
+           "consensus": ROOT / "site" / "data" / "consensus"}  # added 2026-12-03: STAPLE consensus maps
 
 
 def files():
