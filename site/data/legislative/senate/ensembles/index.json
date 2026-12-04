@@ -1,0 +1,292 @@
+{
+ "CO": {
+  "zip20-census": {
+   "file": "CO.zip20.census.json",
+   "passed": true,
+   "seats_tv": 0.0536,
+   "share_diff": 0.0064,
+   "moves_per_chain": 105000,
+   "seconds": 965
+  },
+  "county20-census": {
+   "file": "CO.county20.census.json",
+   "passed": false,
+   "seats_tv": 0.1246,
+   "share_diff": 0.0098,
+   "moves_per_chain": 105000,
+   "seconds": 1009
+  },
+  "plain-census": {
+   "file": "CO.census.json",
+   "passed": true,
+   "seats_tv": 0.0443,
+   "share_diff": 0.0082,
+   "moves_per_chain": 105000,
+   "seconds": 1098
+  },
+  "town20-census": {
+   "file": "CO.town20.census.json",
+   "passed": false,
+   "seats_tv": 0.0736,
+   "share_diff": 0.0358,
+   "moves_per_chain": 105000,
+   "seconds": 1025
+  },
+  "school20-census": {
+   "file": "CO.school20.census.json",
+   "passed": true,
+   "seats_tv": 0.0871,
+   "share_diff": 0.0087,
+   "moves_per_chain": 105000,
+   "seconds": 985
+  },
+  "nature20-census": {
+   "file": "CO.nature20.census.json",
+   "passed": false,
+   "seats_tv": 0.0936,
+   "share_diff": 0.0335,
+   "moves_per_chain": 105000,
+   "seconds": 895
+  },
+  "huc20-census": {
+   "file": "CO.huc20.census.json",
+   "passed": false,
+   "seats_tv": 0.169,
+   "share_diff": 0.037,
+   "moves_per_chain": 105000,
+   "seconds": 894
+  }
+ },
+ "MI": {
+  "zip20-census": {
+   "file": "MI.zip20.census.json",
+   "passed": true,
+   "seats_tv": 0.05,
+   "share_diff": 0.0079,
+   "moves_per_chain": 114000,
+   "seconds": 1432
+  },
+  "county20-census": {
+   "file": "MI.county20.census.json",
+   "passed": false,
+   "seats_tv": 0.1525,
+   "share_diff": 0.0107,
+   "moves_per_chain": 114000,
+   "seconds": 1445
+  },
+  "plain-census": {
+   "file": "MI.census.json",
+   "passed": true,
+   "seats_tv": 0.0718,
+   "share_diff": 0.0076,
+   "moves_per_chain": 114000,
+   "seconds": 1515
+  },
+  "town20-census": {
+   "file": "MI.town20.census.json",
+   "passed": true,
+   "seats_tv": 0.0739,
+   "share_diff": 0.0051,
+   "moves_per_chain": 114000,
+   "seconds": 1452
+  },
+  "school20-census": {
+   "file": "MI.school20.census.json",
+   "passed": false,
+   "seats_tv": 0.0554,
+   "share_diff": 0.0126,
+   "moves_per_chain": 114000,
+   "seconds": 1456
+  },
+  "nature20-census": {
+   "file": "MI.nature20.census.json",
+   "passed": false,
+   "seats_tv": 0.1261,
+   "share_diff": 0.0103,
+   "moves_per_chain": 114000,
+   "seconds": 1424
+  },
+  "huc20-census": {
+   "file": "MI.huc20.census.json",
+   "passed": false,
+   "seats_tv": 0.1345,
+   "share_diff": 0.0094,
+   "moves_per_chain": 114000,
+   "seconds": 1420
+  }
+ },
+ "NC": {
+  "nature20-census": {
+   "file": "NC.nature20.census.json",
+   "passed": true,
+   "seats_tv": 0.0734,
+   "share_diff": 0.0095,
+   "moves_per_chain": 150000,
+   "seconds": 1760
+  },
+  "zip20-census": {
+   "file": "NC.zip20.census.json",
+   "passed": true,
+   "seats_tv": 0.0504,
+   "share_diff": 0.0053,
+   "moves_per_chain": 150000,
+   "seconds": 1769
+  },
+  "county20-census": {
+   "file": "NC.county20.census.json",
+   "passed": false,
+   "seats_tv": 0.2133,
+   "share_diff": 0.0115,
+   "moves_per_chain": 150000,
+   "seconds": 1790
+  },
+  "school20-census": {
+   "file": "NC.school20.census.json",
+   "passed": false,
+   "seats_tv": 0.0944,
+   "share_diff": 0.0189,
+   "moves_per_chain": 150000,
+   "seconds": 1801
+  },
+  "town20-census": {
+   "file": "NC.town20.census.json",
+   "passed": true,
+   "seats_tv": 0.0555,
+   "share_diff": 0.0063,
+   "moves_per_chain": 150000,
+   "seconds": 1856
+  },
+  "plain-census": {
+   "file": "NC.census.json",
+   "passed": true,
+   "seats_tv": 0.0949,
+   "share_diff": 0.0032,
+   "moves_per_chain": 150000,
+   "seconds": 1916
+  },
+  "huc20-census": {
+   "file": "NC.huc20.census.json",
+   "passed": false,
+   "seats_tv": 0.0343,
+   "share_diff": 0.0107,
+   "moves_per_chain": 150000,
+   "seconds": 1809
+  }
+ },
+ "PA": {
+  "nature20-census": {
+   "file": "PA.nature20.census.json",
+   "passed": true,
+   "seats_tv": 0.0677,
+   "share_diff": 0.0092,
+   "moves_per_chain": 150000,
+   "seconds": 2103
+  },
+  "huc20-census": {
+   "file": "PA.huc20.census.json",
+   "passed": true,
+   "seats_tv": 0.0849,
+   "share_diff": 0.0088,
+   "moves_per_chain": 150000,
+   "seconds": 2116
+  },
+  "county20-census": {
+   "file": "PA.county20.census.json",
+   "passed": true,
+   "seats_tv": 0.0541,
+   "share_diff": 0.0049,
+   "moves_per_chain": 150000,
+   "seconds": 2117
+  },
+  "zip20-census": {
+   "file": "PA.zip20.census.json",
+   "passed": true,
+   "seats_tv": 0.0428,
+   "share_diff": 0.0048,
+   "moves_per_chain": 150000,
+   "seconds": 2150
+  },
+  "school20-census": {
+   "file": "PA.school20.census.json",
+   "passed": true,
+   "seats_tv": 0.0655,
+   "share_diff": 0.0044,
+   "moves_per_chain": 150000,
+   "seconds": 2172
+  },
+  "town20-census": {
+   "file": "PA.town20.census.json",
+   "passed": true,
+   "seats_tv": 0.0726,
+   "share_diff": 0.0057,
+   "moves_per_chain": 150000,
+   "seconds": 2219
+  },
+  "plain-census": {
+   "file": "PA.census.json",
+   "passed": false,
+   "seats_tv": 0.0427,
+   "share_diff": 0.012,
+   "moves_per_chain": 150000,
+   "seconds": 2261
+  }
+ },
+ "WI": {
+  "zip20-census": {
+   "file": "WI.zip20.census.json",
+   "passed": true,
+   "seats_tv": 0.0642,
+   "share_diff": 0.0088,
+   "moves_per_chain": 99000,
+   "seconds": 826
+  },
+  "county20-census": {
+   "file": "WI.county20.census.json",
+   "passed": true,
+   "seats_tv": 0.0695,
+   "share_diff": 0.005,
+   "moves_per_chain": 99000,
+   "seconds": 829
+  },
+  "school20-census": {
+   "file": "WI.school20.census.json",
+   "passed": true,
+   "seats_tv": 0.0389,
+   "share_diff": 0.0068,
+   "moves_per_chain": 99000,
+   "seconds": 830
+  },
+  "town20-census": {
+   "file": "WI.town20.census.json",
+   "passed": true,
+   "seats_tv": 0.056,
+   "share_diff": 0.0057,
+   "moves_per_chain": 99000,
+   "seconds": 842
+  },
+  "nature20-census": {
+   "file": "WI.nature20.census.json",
+   "passed": false,
+   "seats_tv": 0.1375,
+   "share_diff": 0.0186,
+   "moves_per_chain": 99000,
+   "seconds": 801
+  },
+  "huc20-census": {
+   "file": "WI.huc20.census.json",
+   "passed": false,
+   "seats_tv": 0.1033,
+   "share_diff": 0.0135,
+   "moves_per_chain": 99000,
+   "seconds": 791
+  },
+  "plain-census": {
+   "file": "WI.census.json",
+   "passed": true,
+   "seats_tv": 0.0736,
+   "share_diff": 0.0032,
+   "moves_per_chain": 99000,
+   "seconds": 885
+  }
+ }
+}

@@ -10,6 +10,8 @@ For AI agents (detailed): files checked are ``site/data/plans/<ST>.*.census.json
 ``final``). Contiguity: one connected component per district on ``load_state(graph="census")`` (with water links).
 Balance: max |district population / ideal - 1| <= ``--tol`` (0.0101, ReCom's 1% plus rounding).
 ``python -m redistricting_addons.audit_maps [--tol 0.0101]``.
+Added 2026-12-03: state-senate maps (``site/data/legislative/senate/ensembles/maps`` and ``.../consensus``,
+``legislative.py``) are checked the same way against the number of districts stored in each file.
 """
 from __future__ import annotations
 
@@ -60,6 +62,32 @@ def audit(tol=0.0101):
     return results
 
 
+def legislative_files():
+    """(added 2026-12-03) state-senate maps (``legislative.py``): (kind, path) for stored and consensus maps."""
+    base = ROOT / "site" / "data" / "legislative" / "senate"
+    for kind, d in (("senate ensembles", base / "ensembles" / "maps"), ("senate consensus", base / "consensus")):
+        for p in sorted(d.glob("[A-Z][A-Z].*.json")):
+            yield kind, p
+
+
+def audit_legislative(tol=0.0101):
+    """(added 2026-12-03) the same checks as ``audit`` for senate maps, against the senate size in each file."""
+    graphs, results = {}, []
+    for kind, p in legislative_files():
+        st = p.name[:2]
+        if st not in graphs:
+            graphs[st] = load_state(ROOT / "site" / "data" / f"{st}.json", graph="census", sci=False)
+        g = graphs[st]
+        k = int(json.loads(p.read_text(encoding="utf-8"))["districts"])
+        for which, lab in maps_in("ensembles" if kind == "senate ensembles" else kind, p):
+            lab = np.asarray(lab, np.int64)
+            ok_c = bool(contiguous(g, lab, k)) and len(np.unique(lab)) == k
+            dev = float(np.max(np.abs(np.bincount(lab, weights=g.pop, minlength=k) / (g.pop.sum() / k) - 1)))
+            results.append({"st": st, "source": kind, "scheme": p.name[3:-5], "map": which, "contiguous": ok_c,
+                            "dev_pct": round(dev * 100, 3), "ok": ok_c and dev <= tol})
+    return results
+
+
 def report(results):
     by = defaultdict(lambda: [0, 0, set(), set()])
     for r in results:
@@ -89,7 +117,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m redistricting_addons.audit_maps", description=__doc__.split("\n\n")[0])
     ap.add_argument("--tol", type=float, default=0.0101)
     a = ap.parse_args(argv)
-    res = audit(a.tol)
+    res = audit(a.tol) + audit_legislative(a.tol)  # added 2026-12-03: state-senate maps too
     bad = report(res)
     print(f"audit: {len(res)} maps, {len(bad)} failing; wrote docs/MAP_AUDIT.md")
     for r in bad[:50]:

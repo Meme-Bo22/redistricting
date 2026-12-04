@@ -2,7 +2,7 @@
 
 ## In short (for people)
 
-1316 stored maps checked across 44 states. Every one has each district in one piece on real Census borders and within 1% of equal population.
+1426 stored maps checked across 44 states. Every one has each district in one piece on real Census borders and within 1% of equal population.
 
 ---
 
@@ -28,3 +28,11 @@
 | sci | `raw.compact.census` | 43 | 43 | 43 |  |
 | sci | `zcta.census` | 44 | 44 | 44 |  |
 | sci | `zcta.free.census` | 44 | 44 | 44 |  |
+| senate consensus | `staple.census` | 5 | 5 | 5 |  |
+| senate ensembles | `census` | 15 | 15 | 5 |  |
+| senate ensembles | `county20.census` | 15 | 15 | 5 |  |
+| senate ensembles | `huc20.census` | 15 | 15 | 5 |  |
+| senate ensembles | `nature20.census` | 15 | 15 | 5 |  |
+| senate ensembles | `school20.census` | 15 | 15 | 5 |  |
+| senate ensembles | `town20.census` | 15 | 15 | 5 |  |
+| senate ensembles | `zip20.census` | 15 | 15 | 5 |  |

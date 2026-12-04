@@ -60,11 +60,12 @@ SCHEMES = {  # scheme -> stored-maps suffix (Census graph)
 }
 
 
-def inputs(st, extra=()):
-    """[(name, scheme, labels)] for one state; human-drawn official maps are never included."""
+def inputs(st, extra=(), maps=None):
+    """[(name, scheme, labels)] for one state; human-drawn official maps are never included.
+    ``maps`` (added 2026-12-03): another stored-maps folder, e.g. state-senate maps (``legislative.py``)."""
     out = []
     for scheme, suf in SCHEMES.items():
-        p = MAPS / f"{st}{suf}.json"
+        p = (maps or MAPS) / f"{st}{suf}.json"
         if not p.exists():
             continue
         d = json.loads(p.read_text(encoding="utf-8"))
@@ -331,12 +332,16 @@ def polish(g, lab, votes, steps=3000, tol=0.009, seed=0, strength=20.0):
     return lab, gain
 
 
-def consensus(st, extra=(), use_vote=False, rounds=10, repair="vote", polish_steps=10000):
+def consensus(st, extra=(), use_vote=False, rounds=10, repair="vote", polish_steps=10000, k=None, maps=None, out_dir=None):
+    """``k``, ``maps``, ``out_dir`` (added 2026-12-03, defaults unchanged): another number of districts, stored-maps
+    folder and output folder, used by ``legislative.py`` for state-senate maps."""
     g = load_state(ROOT / "site" / "data" / f"{st}.json", graph="census", sci=False)
+    if k is not None:
+        g.k = k
     k = g.k
     if k < 2:
         return None
-    ins = [x for x in inputs(st, extra) if len(x[2]) == g.n]
+    ins = [x for x in inputs(st, extra, maps) if len(x[2]) == g.n]
     if len(ins) < 2:
         return None
     pop = g.pop.astype(float)
@@ -436,8 +441,8 @@ def consensus(st, extra=(), use_vote=False, rounds=10, repair="vote", polish_ste
                             for n, r in tries.items()},
            "method": ("weighted majority vote" if use_vote else "STAPLE") +
                      " over Hungarian-aligned neutral maps, then made one piece per district and within 0.9%"}
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{st}.staple.census.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+    (out_dir or OUT).mkdir(parents=True, exist_ok=True)
+    ((out_dir or OUT) / f"{st}.staple.census.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
     return {k_: v for k_, v in out.items() if k_ not in ("labels", "agree", "inputs")}
 
 
