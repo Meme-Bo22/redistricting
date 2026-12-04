@@ -30,3 +30,13 @@ def test_legislative_audit_files(tmp_path, monkeypatch):
     d.mkdir(parents=True)
     (d / "ZZ.staple.census.json").write_text("{}", encoding="utf-8")
     assert [k for k, _ in audit_maps.legislative_files()] == ["senate consensus"]
+
+
+def test_all_states_and_houses():
+    assert len(legislative.SEATS["senate"]) == 50 and "NE" not in legislative.SEATS["house"]
+    assert not set(legislative.NESTED_HOUSE) & set(legislative.SEATS["house"])
+    assert legislative.seats("PA") == 50 and legislative.seats("PA", "house") == 203
+    assert legislative.seats("WV") == 17
+    assert legislative.every_for(203) == 40 and legislative.every_for(30) == 10
+    ens, maps, cons = legislative.dirs("house")
+    assert ens.parent.name == "house" and maps.parent == ens and cons.name == "consensus"

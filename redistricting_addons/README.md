@@ -138,3 +138,9 @@ For AI agents: see the module docstring. Inputs `site/data/ensembles/maps/<ST><s
 In short: draws neutral maps for five state senates (PA, MI, WI, CO, NC) with the same seven schemes, then one consensus senate map per state. `python -m redistricting_addons.legislative [--states ..] [--workers N] [--steps N] [--redo] [--consensus-only]`.
 
 For AI agents: see the module docstring. `job` = `batch.job` with `g.k` = `SENATE[st]` and `g.plans = {}` (tree-seeded starts, no congressional references). Output `site/data/legislative/senate/ensembles/<ST><suffix>.json` (+ `maps/`, `index.json` with chain agreement) and `.../consensus/<ST>.staple.census.json`. Checked by `audit_maps.audit_legislative` and `tests/test_legislative.py`.
+
+### compare_official.py: official maps vs the consensus
+
+In short: lines each enacted congressional map up with the consensus and scores how much the neutral maps agree with it, ranked against the neutral maps themselves. `python -m redistricting_addons.compare_official [--states ..]`.
+
+For AI agents: see the module docstring. Output `site/data/consensus_compare/<ST>.json`, `docs/OFFICIAL_VS_CONSENSUS.md`. Test: `tests/test_compare_official.py`.

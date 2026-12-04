@@ -12,6 +12,7 @@ Balance: max |district population / ideal - 1| <= ``--tol`` (0.0101, ReCom's 1% 
 ``python -m redistricting_addons.audit_maps [--tol 0.0101]``.
 Added 2026-12-03: state-senate maps (``site/data/legislative/senate/ensembles/maps`` and ``.../consensus``,
 ``legislative.py``) are checked the same way against the number of districts stored in each file.
+Added 2026-12-04: state-house maps (``site/data/legislative/house/...``) too; each file's ``tol`` (1% or 5%) is its limit.
 """
 from __future__ import annotations
 
@@ -64,10 +65,11 @@ def audit(tol=0.0101):
 
 def legislative_files():
     """(added 2026-12-03) state-senate maps (``legislative.py``): (kind, path) for stored and consensus maps."""
-    base = ROOT / "site" / "data" / "legislative" / "senate"
-    for kind, d in (("senate ensembles", base / "ensembles" / "maps"), ("senate consensus", base / "consensus")):
-        for p in sorted(d.glob("[A-Z][A-Z].*.json")):
-            yield kind, p
+    for ch in ("senate", "house"):  # house added 2026-12-04
+        base = ROOT / "site" / "data" / "legislative" / ch
+        for kind, d in ((f"{ch} ensembles", base / "ensembles" / "maps"), (f"{ch} consensus", base / "consensus")):
+            for p in sorted(d.glob("[A-Z][A-Z].*.json")):
+                yield kind, p
 
 
 def audit_legislative(tol=0.0101):
@@ -78,13 +80,15 @@ def audit_legislative(tol=0.0101):
         if st not in graphs:
             graphs[st] = load_state(ROOT / "site" / "data" / f"{st}.json", graph="census", sci=False)
         g = graphs[st]
-        k = int(json.loads(p.read_text(encoding="utf-8"))["districts"])
-        for which, lab in maps_in("ensembles" if kind == "senate ensembles" else kind, p):
+        meta = json.loads(p.read_text(encoding="utf-8"))
+        k = int(meta["districts"])
+        t = meta.get("tol", 0.01) + (tol - 0.01)  # added 2026-12-04: chambers drawn at 5% are checked at 5%
+        for which, lab in maps_in("ensembles" if kind.endswith(" ensembles") else kind, p):
             lab = np.asarray(lab, np.int64)
             ok_c = bool(contiguous(g, lab, k)) and len(np.unique(lab)) == k
             dev = float(np.max(np.abs(np.bincount(lab, weights=g.pop, minlength=k) / (g.pop.sum() / k) - 1)))
             results.append({"st": st, "source": kind, "scheme": p.name[3:-5], "map": which, "contiguous": ok_c,
-                            "dev_pct": round(dev * 100, 3), "ok": ok_c and dev <= tol})
+                            "dev_pct": round(dev * 100, 3), "ok": ok_c and dev <= t})
     return results
 
 

@@ -332,9 +332,11 @@ def polish(g, lab, votes, steps=3000, tol=0.009, seed=0, strength=20.0):
     return lab, gain
 
 
-def consensus(st, extra=(), use_vote=False, rounds=10, repair="vote", polish_steps=10000, k=None, maps=None, out_dir=None):
+def consensus(st, extra=(), use_vote=False, rounds=10, repair="vote", polish_steps=10000, k=None, maps=None, out_dir=None,
+              tol=0.01):
     """``k``, ``maps``, ``out_dir`` (added 2026-12-03, defaults unchanged): another number of districts, stored-maps
-    folder and output folder, used by ``legislative.py`` for state-senate maps."""
+    folder and output folder, used by ``legislative.py`` for state-senate maps. ``tol`` (added 2026-12-04, default 1%):
+    allowed population deviation; the repair aims at 0.9 x ``tol`` (0.9% by default; 4.5% for state houses at 5%)."""
     g = load_state(ROOT / "site" / "data" / f"{st}.json", graph="census", sci=False)
     if k is not None:
         g.k = k
@@ -367,34 +369,36 @@ def consensus(st, extra=(), use_vote=False, rounds=10, repair="vote", polish_ste
     raw = ref.copy()
     adj = _adj(g)
     ideal = g.pop.sum() / k
+    t = 0.9 * tol  # repair target (0.009 by default)
+    tp = t * 100
 
     def repaired(lab0):
         """seed_empty, make_contiguous, vote-aware balance, then pair re-splits while they help."""
         lab = seed_empty(adj, lab0, g.pop, k, votes)  # added: no district number may be left empty
         lab, mu, mp = make_contiguous(adj, lab, g.pop, k)
         if repair == "vote":  # added: move the units the maps were least sure of first
-            lab, bm, bp = balance_by_vote(adj, lab, g.pop, k, votes)
+            lab, bm, bp = balance_by_vote(adj, lab, g.pop, k, votes, tol=t)
         else:
-            lab, bm, bp = balance(adj, lab, g.pop, k)
+            lab, bm, bp = balance(adj, lab, g.pop, k, tol=t)
         dev = float(np.max(np.abs(np.bincount(lab, weights=g.pop, minlength=k) / ideal - 1)) * 100)
         rs = 0
-        if dev > 0.9:  # added: pass the surplus along when single-unit moves are boxed in
-            lab, fl = flow_balance(g, lab, votes)
-            lab, bm2, bp2 = balance_by_vote(adj, lab, g.pop, k, votes)
+        if dev > tp:  # added: pass the surplus along when single-unit moves are boxed in
+            lab, fl = flow_balance(g, lab, votes, tol=t)
+            lab, bm2, bp2 = balance_by_vote(adj, lab, g.pop, k, votes, tol=t)
             rs, bm, bp = rs + fl, bm + bm2, bp + bp2
             dev = float(np.max(np.abs(np.bincount(lab, weights=g.pop, minlength=k) / ideal - 1)) * 100)
         for r in range(6):  # alternate the two repairs while they still make progress
-            if dev <= 0.9:
+            if dev <= tp:
                 break
-            lab, r2 = resplit_pairs(g, lab, k, seed=r)
-            lab, bm2, bp2 = balance_by_vote(adj, lab, g.pop, k, votes)
+            lab, r2 = resplit_pairs(g, lab, k, tol=t, seed=r)
+            lab, bm2, bp2 = balance_by_vote(adj, lab, g.pop, k, votes, tol=t)
             rs, bm, bp = rs + r2, bm + bm2, bp + bp2
             dev2 = float(np.max(np.abs(np.bincount(lab, weights=g.pop, minlength=k) / ideal - 1)) * 100)
             if dev2 >= dev - 1e-6:
                 dev = dev2
                 break
             dev = dev2
-        ok = dev <= 0.9 and not extra_pieces(adj, lab, k) and len(np.unique(lab)) == k
+        ok = dev <= tp and not extra_pieces(adj, lab, k) and len(np.unique(lab)) == k
         score = float((pop * votes[np.arange(g.n), lab]).sum() / pop.sum())
         return {"lab": lab, "dev": dev, "ok": ok, "score": score, "mu": mu + bm, "mp": mp + bp, "rs": rs}
 
@@ -416,8 +420,8 @@ def consensus(st, extra=(), use_vote=False, rounds=10, repair="vote", polish_ste
         dev = float(np.max(np.abs(np.bincount(lab, weights=g.pop, minlength=k) / ideal - 1)) * 100)
     bm = bp = 0
     polished = 0
-    if polish_steps and dev <= 1.0:  # added: merge-and-resplit steps that only raise agreement
-        lab, polished = polish(g, lab, votes, polish_steps)
+    if polish_steps and dev <= tol * 100:  # added: merge-and-resplit steps that only raise agreement
+        lab, polished = polish(g, lab, votes, polish_steps, tol=t)
         dev = float(np.max(np.abs(np.bincount(lab, weights=g.pop, minlength=k) / ideal - 1)) * 100)
     agree = votes[np.arange(g.n), lab]
     e = g.elections.get("pres2020")
@@ -440,7 +444,9 @@ def consensus(st, extra=(), use_vote=False, rounds=10, repair="vote", polish_ste
            "repair_tries": {n: {"usable": r["ok"], "agree": round(r["score"], 3), "max_dev_pct": round(r["dev"], 3)}
                             for n, r in tries.items()},
            "method": ("weighted majority vote" if use_vote else "STAPLE") +
-                     " over Hungarian-aligned neutral maps, then made one piece per district and within 0.9%"}
+                     " over Hungarian-aligned neutral maps, then made one piece per district and within 0.9%"
+                     + (f" (tolerance {tol:.0%})" if tol != 0.01 else ""),
+           **({"tol": tol} if tol != 0.01 else {})}
     (out_dir or OUT).mkdir(parents=True, exist_ok=True)
     ((out_dir or OUT) / f"{st}.staple.census.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
     return {k_: v for k_, v in out.items() if k_ not in ("labels", "agree", "inputs")}
