@@ -104,15 +104,26 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--redo", action="store_true")
     ap.add_argument("--consensus-only", action="store_true")
+    # added 2026-12-04: redo only the schemes whose two chains disagreed, with longer chains
+    ap.add_argument("--failed", action="store_true", help="redo only schemes that failed the two-chain check")
+    ap.add_argument("--longer", type=float, default=1.0, help="multiply the default moves per chain (with --failed)")
     a = ap.parse_args(argv)
     ENS.mkdir(parents=True, exist_ok=True)
     idx_p = ENS / "index.json"
     idx = json.loads(idx_p.read_text(encoding="utf-8")) if idx_p.exists() else {}
+    if a.failed:
+        bad = [(st, v) for st in a.states for v in a.schemes if not idx.get(st, {}).get(v, {}).get("passed", True)]
+        a.states = sorted({st for st, _ in bad}, key=lambda s: a.states.index(s))
+        a.schemes = sorted({v for _, v in bad}, key=SCHEMES.index)
+        a.redo = True
     if not a.consensus_only:
         todo = [(st, v) for st in a.states for v in a.schemes if a.redo or not (ENS / out_name(st, v)).exists()]
+        if a.failed:
+            todo = [x for x in todo if x in bad]
         todo.sort(key=lambda x: -seats(x[0]))
         with ProcessPoolExecutor(a.workers) as ex:
-            futs = {ex.submit(job, st, v, a.steps or default_steps(seats(st)), a.seed): (st, v) for st, v in todo}
+            futs = {ex.submit(job, st, v, a.steps or int(default_steps(seats(st)) * a.longer), a.seed): (st, v)
+                    for st, v in todo}
             for f in as_completed(futs):
                 st, v = futs[f]
                 try:
