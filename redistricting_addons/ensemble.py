@@ -225,13 +225,14 @@ def _wmax(graph, em, county_weight):
 
 
 def recom_chain(graph: Graph, start, k: int, steps: int, tol: float = 0.01, county_weight: float = 1.0,
-                seed: int = 0, max_proposals: int | None = None):
+                seed: int = 0, max_proposals: int | None = None, rng=None):
     """Yield the plan after each of ``steps`` accepted ReCom moves (the same array, updated in place).
 
     A proposal picks a uniformly random cut edge, merges the two districts it joins and re-splits them with a
     random spanning tree. A proposal with no balanced cut after a few trees is discarded and a new pair drawn.
     """
-    rng = np.random.default_rng(seed)
+    if rng is None:  # added 2026-12-05: a caller may pass its own generator (run()'s checkpoints save its state)
+        rng = np.random.default_rng(seed)
     labels = np.asarray(start, np.int64).copy()
     ideal = graph.pop.sum() / k
     e0, e1 = graph.edges[:, 0], graph.edges[:, 1]
@@ -496,9 +497,13 @@ def single_district(graph: Graph) -> dict:
 
 
 def run(graph: Graph, k: int, steps: int, burn: int, every: int, tol: float, county_weight: float, seed: int,
-        chains: int = 2, log=print, trees: bool = True, keep_maps: bool = False) -> dict:
+        chains: int = 2, log=print, trees: bool = True, keep_maps: bool = False, checkpoint=None,
+        checkpoint_every: float = 1800.0) -> dict:
     if k == 1:
         return single_district(graph)
+    if checkpoint is not None:  # added 2026-12-05: save-and-resume; without it the code below runs exactly as before
+        return _run_checkpointed(graph, k, steps, burn, every, tol, county_weight, seed, chains, log, trees,
+                                 keep_maps, Path(checkpoint), checkpoint_every)
     starts = []
     default_graph = graph.graph == "site" and graph.water_links
     if "solver" in graph.plans and (default_graph or contiguous(graph, graph.plans["solver"], k)):
@@ -551,6 +556,151 @@ def run(graph: Graph, k: int, steps: int, burn: int, every: int, tol: float, cou
     if keep_maps and cands:
         out["maps"] = typical_and_final(graph, k, flat, cands, finals)
     return out
+
+
+def _finish(graph, k, steps, burn, every, tol, county_weight, chains, trees, keep_maps, samples, chain_meta, t0,
+            default_graph, finals, cands):
+    """(added 2026-12-05) The end of ``run`` for ``_run_checkpointed``: the same output dict."""
+    flat = [s for chain in samples for s in chain]
+    out = {
+        "v": 1,
+        "abbr": graph.abbr,
+        "districts": k,
+        "method": "ReCom: merge two adjacent districts, cut a random maximum spanning tree at a balanced edge "
+                  "(DeFord, Duchin & Solomon 2019, arXiv:1911.05725)"
+                  + (f"; county-internal edge weights drawn from [0, {county_weight}] "
+                     "(Clelland et al. 2021, arXiv:2011.06049)" if county_weight != 1 else ""),
+        "graph": ("the site's block-group graph (edges and bridges in site/data/<ST>.json); cut edges are counted on it"
+                  if default_graph else GRAPHS[graph.graph] + ("; water links included" if graph.water_links
+                                                               else "; water links left out")
+                  + "; cut edges are counted on it"),
+        "params": {"moves_per_chain": steps, "burn_in": burn, "keep_every": every, "pop_tolerance": tol,
+                   "county_weight": county_weight, "chains": chains, "spanning_trees": trees,
+                   **({} if default_graph else {"graph": graph.graph, "water_links": graph.water_links})},
+        "chains": chain_meta,
+        "seconds": round(time.perf_counter() - t0, 1),
+        "quantiles": list(QUANTILES),
+        **summarize(graph, samples, k),
+        "reference": {name: reference(graph, labels, k, flat) for name, labels in graph.plans.items()},
+    }
+    if keep_maps and cands:
+        out["maps"] = typical_and_final(graph, k, flat, cands, finals)
+    return out
+
+
+class _Checkpoint:
+    """(added 2026-12-05) Save-and-resume files for one ``run`` in a folder: ``state.pkl`` (written atomically: chain,
+    move count, current labels, generator state, finished chains' metadata, finals, stored-map candidates, number
+    of samples) and ``samples_<chain>.pkl.gz`` (samples appended in gzip members, so a save writes only new ones)."""
+
+    def __init__(self, folder: Path, sig):
+        self.dir, self.sig = folder, sig
+        self.dir.mkdir(parents=True, exist_ok=True)
+
+    def load(self):
+        import pickle
+        p = self.dir / "state.pkl"
+        if not p.exists():
+            return None
+        st = pickle.loads(p.read_bytes())
+        if st.get("sig") != self.sig:
+            raise RuntimeError(f"checkpoint {self.dir} is from a run with other settings: {st.get('sig')}")
+        return st
+
+    def samples(self, c, n):
+        import gzip
+        import pickle
+        p, out = self.dir / f"samples_{c}.pkl.gz", []
+        if p.exists():
+            with gzip.open(p, "rb") as f:
+                while True:
+                    try:
+                        out += pickle.load(f)
+                    except EOFError:
+                        break
+        out = out[:n]
+        self._rewrite(c, out)  # drop samples written after the last saved state
+        return out
+
+    def _rewrite(self, c, kept):
+        import gzip
+        import pickle
+        tmp = self.dir / f"samples_{c}.tmp"
+        with gzip.open(tmp, "wb", compresslevel=3) as f:
+            pickle.dump(kept, f, protocol=5)
+        tmp.replace(self.dir / f"samples_{c}.pkl.gz")
+
+    def save(self, c, i, labels, rng, kept, written, chain_meta, finals, cands):
+        import gzip
+        import pickle
+        if len(kept) > written:
+            with gzip.open(self.dir / f"samples_{c}.pkl.gz", "ab", compresslevel=3) as f:
+                pickle.dump(kept[written:], f, protocol=5)
+        st = {"sig": self.sig, "chain": c, "i": i, "labels": None if labels is None else np.asarray(labels, np.int32),
+              "rng": None if rng is None else rng.bit_generator.state, "n_kept": len(kept), "chain_meta": chain_meta,
+              "finals": finals, "cands": cands}
+        tmp = self.dir / "state.tmp"
+        tmp.write_bytes(pickle.dumps(st, protocol=5))
+        tmp.replace(self.dir / "state.pkl")
+        return len(kept)
+
+
+def _run_checkpointed(graph, k, steps, burn, every, tol, county_weight, seed, chains, log, trees, keep_maps, folder,
+                      checkpoint_every):
+    """(added 2026-12-05) ``run`` with save-and-resume: the same moves, samples and output as ``run`` with the same
+    arguments (the generator state is saved with the labels), resumable after the process is killed. The caller
+    deletes the folder when the result is safely written."""
+    starts = []
+    default_graph = graph.graph == "site" and graph.water_links
+    if "solver" in graph.plans and (default_graph or contiguous(graph, graph.plans["solver"], k)):
+        starts.append(("solver plan", graph.plans["solver"]))
+    while len(starts) < chains:
+        starts.append((f"random spanning-tree plan (seed {seed + len(starts)})", tree_seed(graph, k, tol, seed + len(starts))))
+    ck = _Checkpoint(folder, (graph.abbr, graph.graph, k, steps, burn, every, tol, county_weight, seed, chains, trees,
+                              keep_maps))
+    st = ck.load()
+    t0 = time.perf_counter()
+    samples, chain_meta, finals, cands = [], [], [], []
+    c0 = 0
+    if st:
+        c0, chain_meta, finals, cands = st["chain"], st["chain_meta"], st["finals"], st["cands"]
+        samples = [ck.samples(c, chain_meta[c]["samples"]) for c in range(c0)]
+    cand_every = max(every, (steps // every // 200) * every)
+    for c, (name, start) in enumerate(starts[:chains]):
+        if c < c0:
+            continue
+        t1 = time.perf_counter()
+        if st and c == c0 and st["labels"] is not None:
+            i0, labels0 = st["i"], np.asarray(st["labels"], np.int64)
+            rng = np.random.default_rng()
+            rng.bit_generator.state = st["rng"]
+            kept = ck.samples(c, st["n_kept"])
+        else:
+            i0, labels0, rng, kept = 0, start, np.random.default_rng(seed + 1000 * (c + 1)), []
+            ck._rewrite(c, [])
+        written, last = len(kept), time.perf_counter()
+        labels, i = labels0, i0
+        for i, labels in enumerate(recom_chain(graph, labels0, k, burn + steps - i0, tol, county_weight, rng=rng),
+                                   i0 + 1):
+            if i > burn and (i - burn) % every == 0:
+                kept.append(plan_stats(graph, labels, k, trees))
+                if keep_maps and (i - burn) % cand_every == 0:
+                    cands.append((labels.astype(np.int16).copy(), kept[-1]))
+            if time.perf_counter() - last >= checkpoint_every and i < burn + steps:
+                written = ck.save(c, i, labels, rng, kept, written, chain_meta, finals, cands)
+                last = time.perf_counter()
+                if log:
+                    log(f"  chain {c + 1}: saved at {i}/{burn + steps} moves")
+        if keep_maps:
+            finals.append(np.asarray(labels, np.int64).tolist())
+        samples.append(kept)
+        chain_meta.append({"start": name, "seed": seed + 1000 * (c + 1), "samples": len(kept),
+                           "seconds": round(time.perf_counter() - t1, 1), **({"resumed_at": i0} if i0 else {})})
+        ck.save(c, None, None, None, kept, written, chain_meta, finals, cands)
+        st = {"chain": c + 1, "labels": None}
+        ck.save(c + 1, None, None, None, [], 0, chain_meta, finals, cands)
+    return _finish(graph, k, steps, burn, every, tol, county_weight, chains, trees, keep_maps, samples, chain_meta, t0,
+                   default_graph, finals, cands)
 
 
 def typical_and_final(graph: Graph, k: int, flat: list[dict], cands: list, finals: list) -> dict:

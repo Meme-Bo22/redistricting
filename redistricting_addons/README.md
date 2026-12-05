@@ -144,3 +144,9 @@ For AI agents: see the module docstring. `job` = `batch.job` with `g.k` = `SENAT
 In short: lines each enacted congressional map up with the consensus and scores how much the neutral maps agree with it, ranked against the neutral maps themselves. `python -m redistricting_addons.compare_official [--states ..]`.
 
 For AI agents: see the module docstring. Output `site/data/consensus_compare/<ST>.json`, `docs/OFFICIAL_VS_CONSENSUS.md`. Test: `tests/test_compare_official.py`.
+
+### Save-and-resume for long ensemble runs (added 2026-12-05)
+
+In short: a long ReCom run can save its progress every 30 minutes and pick up where it stopped after a restart, with exactly the same result as if it had never stopped. Off unless asked for.
+
+For AI agents: `ensemble.run(..., checkpoint=folder, checkpoint_every=seconds)` -> `_run_checkpointed` (`_Checkpoint`: `state.pkl` written atomically with chain, move, labels, `rng.bit_generator.state`, chain metadata, finals, stored-map candidates; `samples_<c>.pkl.gz` appended gzip members, truncated to the saved count on resume). Settings are part of the saved state; resuming with other settings raises. The caller deletes the folder after writing its result. `recom_chain(rng=)` and `batch.job(checkpoint=)` added. Test: `tests/test_checkpoint.py`.

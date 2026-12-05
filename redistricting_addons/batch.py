@@ -60,7 +60,8 @@ def check(res, max_tv, max_share):
     return tv <= max_tv and sh <= max_share, tv, sh
 
 
-def job(st, variant, steps, burn, every, tol, seed, keep_maps=False):
+def job(st, variant, steps, burn, every, tol, seed, keep_maps=False, checkpoint=None):
+    """``checkpoint`` (added 2026-12-05): a folder for ``ensemble.run`` save-and-resume; None = as before."""
     base = CENSUS_OF.get(variant, variant)  # added: "<scheme>-census" = the same scheme on the Census graph
     g = load_state(ROOT / "site" / "data" / f"{st}.json",
                    graph="census" if variant in GRAPH_VARIANTS or variant in CENSUS_OF else "site")
@@ -72,7 +73,8 @@ def job(st, variant, steps, burn, every, tol, seed, keep_maps=False):
     if base in GEO_VARIANTS and g.k > 1:  # added: geography / community keep rules, plus their split statistics
         from .geo_layers import attach  # (at-large states have no layer files and nothing to sample)
         attach(g, st, GEO_VARIANTS[base][2])
-    res = run(g, g.k, steps, burn, every, tol, ALL_VARIANTS[variant][0], seed, chains=2, log=None, keep_maps=keep_maps)
+    res = run(g, g.k, steps, burn, every, tol, ALL_VARIANTS[variant][0], seed, chains=2, log=None, keep_maps=keep_maps,
+              **({"checkpoint": checkpoint} if checkpoint else {}))
     maps = res.pop("maps", None)
     if maps is not None:  # added: stored maps go to their own file
         MAPS.mkdir(parents=True, exist_ok=True)
