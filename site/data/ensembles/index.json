@@ -554,11 +554,11 @@
   },
   "huc20-census": {
    "file": "CA.huc20.census.json",
-   "passed": false,
-   "seats_tv": 0.1103,
-   "share_diff": 0.0157,
-   "moves_per_chain": 624000,
-   "attempt": 3
+   "passed": true,
+   "seats_tv": 0.04,
+   "share_diff": 0.0018,
+   "moves_per_chain": 2496000,
+   "attempt": 4
   },
   "town20-census": {
    "file": "CA.town20.census.json",
