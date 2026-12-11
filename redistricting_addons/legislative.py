@@ -150,6 +150,8 @@ def job(st, variant, steps, seed=0, burn=2000, every=10, tol=0.01, chamber="sena
     if base in GEO_VARIANTS:
         from .geo_layers import attach
         attach(g, st, GEO_VARIANTS[base][2])
+    from .race import attach as race_attach  # added 2026-12-11: race measured only, never a rule
+    race_attach(g, st)
     res = run(g, g.k, steps, burn, every, tol, ALL_VARIANTS[variant][0], seed, chains=2, log=None, keep_maps=True)
     maps = res.pop("maps")
     res["chamber"], res["districts"], res["tol"] = chamber, g.k, tol
