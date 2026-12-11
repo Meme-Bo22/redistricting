@@ -178,8 +178,9 @@
  "senate": {
   "AK": {
    "districts": 20,
-   "tol": 0.01,
-   "units_per_district": 25.2
+   "tol": 0.05,
+   "units_per_district": 25.2,
+   "note": "2026-12-10: 1% plan found once but chains could not start; 5% (usual legislative allowance)"
   },
   "AL": {
    "districts": 35,
@@ -313,8 +314,9 @@
   },
   "ND": {
    "districts": 47,
-   "tol": 0.01,
-   "units_per_district": 13.4
+   "tol": 0.05,
+   "units_per_district": 13.4,
+   "note": "2026-12-10: 1% plan found once but chains could not start; 5% (usual legislative allowance)"
   },
   "NE": {
    "districts": 49,

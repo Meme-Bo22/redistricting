@@ -117,6 +117,8 @@ The [Social Connectedness Index](https://data.humdata.org/dataset/social-connect
 - Districts: map block groups to ZCTAs; "ties kept" score with ensemble percentile; SCI-weighted ReCom, or the Marked Edge Walk / Cycle Walk with an SCI term; optional `sci_weight` (default 0) in `refine()` and an SCI layer slider (default 0) in Draw. Prior art with mobility data: [Kruse et al. 2023](https://arxiv.org/abs/2309.13480).
 - **Caution:** SCI is not partisan- or race-blind (a 10-point gap in 2008 Obama share goes with 6% fewer links; links follow migration history). Always show SCI maps against the neutral ensemble and check Voting Rights Act effects; never call them neutral.
 
+- 2026-12-10: state senates for 48 states (183 of 320 runs pass the two-run check); nested houses for 7 of 8 states; free houses running; queue in `followup.sh`. See `docs/LEGISLATURES.md`.
+
 ### Open decisions (owner)
 
 - Offer this work upstream (domattioli/redistricting or SegmentAnyMesh), or keep it in the fork? **Decided (2026-11-13): offered upstream as domattioli/redistricting#3.**
