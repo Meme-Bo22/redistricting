@@ -60,6 +60,11 @@ SEATS = {
                   VA=100, WV=100, WI=99, WY=62),
 }
 NESTED_HOUSE = ("AZ", "ID", "MD", "NJ", "ND", "SD", "WA")
+# added 2026-12-09 (the owner: some houses are "half districts"): house districts drawn inside each senate district, by
+# law: AK Const. VI 6, IL Const. IV 2, IA Code 42.4, MN Const. IV 3, MT Const. V 14, OH Const. XI 4, OR Const. IV 7,
+# WI Const. IV 5 (NV and WY nest by practice only, the owner: "only split on states that require it"). A free map ignores
+# that rule, so --all skips them for the house unless --free-nested; their house maps come from splitting senate maps.
+NESTED_SPLIT = dict(AK=2, IL=2, IA=2, MN=2, MT=2, OR=2, OH=3, WI=3)
 TOLS = (0.01, 0.05)  # tried in order: 1% like Congress, else 5% (the usual allowance for state legislatures)
 PLAN = ROOT / "site" / "data" / "legislative" / "chambers.json"
 
@@ -187,9 +192,13 @@ def main(argv=None) -> int:
     # added 2026-12-04: redo only the schemes whose two chains disagreed, with longer chains
     ap.add_argument("--failed", action="store_true", help="redo only schemes that failed the two-chain check")
     ap.add_argument("--longer", type=float, default=1.0, help="multiply the default moves per chain (with --failed)")
+    ap.add_argument("--free-nested", action="store_true",
+                    help="added 2026-12-09: with --all, also draw free house maps for the NESTED_SPLIT states")
     a = ap.parse_args(argv)
     if not a.states:
         a.states = sorted(SEATS[a.chamber]) if a.all or a.chamber != "senate" else list(SENATE)
+    if a.chamber == "house" and a.all and not a.free_nested:  # added 2026-12-09, see NESTED_SPLIT
+        a.states = [st for st in a.states if st not in NESTED_SPLIT]
     plan = plan_tols(a.chamber, a.states, a.workers)
     tol_of = {st: plan[st]["tol"] for st in a.states}
     skipped = [st for st in a.states if tol_of[st] is None]

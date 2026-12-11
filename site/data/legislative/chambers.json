@@ -1,4 +1,180 @@
 {
+ "house": {
+  "AL": {
+   "districts": 105,
+   "tol": 0.01,
+   "units_per_district": 37.4
+  },
+  "AR": {
+   "districts": 100,
+   "tol": 0.01,
+   "units_per_district": 22.9
+  },
+  "CA": {
+   "districts": 80,
+   "tol": 0.01,
+   "units_per_district": 320.1
+  },
+  "CO": {
+   "districts": 65,
+   "tol": 0.01,
+   "units_per_district": 62.4
+  },
+  "CT": {
+   "districts": 151,
+   "tol": 0.05,
+   "units_per_district": 18.0
+  },
+  "DE": {
+   "districts": 41,
+   "tol": 0.01,
+   "units_per_district": 17.2
+  },
+  "FL": {
+   "districts": 120,
+   "tol": 0.01,
+   "units_per_district": 111.6
+  },
+  "GA": {
+   "districts": 180,
+   "tol": 0.01,
+   "units_per_district": 41.4
+  },
+  "HI": {
+   "districts": 51,
+   "tol": 0.05,
+   "units_per_district": 21.2
+  },
+  "IN": {
+   "districts": 100,
+   "tol": 0.01,
+   "units_per_district": 52.9
+  },
+  "KS": {
+   "districts": 125,
+   "tol": 0.05,
+   "units_per_district": 19.7
+  },
+  "KY": {
+   "districts": 100,
+   "tol": 0.01,
+   "units_per_district": 35.8
+  },
+  "LA": {
+   "districts": 105,
+   "tol": 0.01,
+   "units_per_district": 40.9
+  },
+  "MA": {
+   "districts": 160,
+   "tol": 0.01,
+   "units_per_district": 32.0
+  },
+  "ME": {
+   "districts": 151,
+   "tol": null,
+   "units_per_district": 7.8,
+   "why": "block groups too coarse even at 5%; needs Census blocks"
+  },
+  "MI": {
+   "districts": 110,
+   "tol": 0.01,
+   "units_per_district": 76.2
+  },
+  "MO": {
+   "districts": 163,
+   "tol": 0.01,
+   "units_per_district": 30.9
+  },
+  "MS": {
+   "districts": 122,
+   "tol": 0.05,
+   "units_per_district": 20.0
+  },
+  "NC": {
+   "districts": 120,
+   "tol": 0.01,
+   "units_per_district": 59.3
+  },
+  "NH": {
+   "districts": 400,
+   "tol": null,
+   "units_per_district": 2.5,
+   "why": "block groups too coarse even at 5%; needs Census blocks"
+  },
+  "NM": {
+   "districts": 70,
+   "tol": 0.01,
+   "units_per_district": 23.1
+  },
+  "NV": {
+   "districts": 42,
+   "tol": 0.01,
+   "units_per_district": 46.7
+  },
+  "NY": {
+   "districts": 150,
+   "tol": 0.01,
+   "units_per_district": 107.1
+  },
+  "OK": {
+   "districts": 101,
+   "tol": 0.01,
+   "units_per_district": 33.4
+  },
+  "PA": {
+   "districts": 203,
+   "tol": 0.01,
+   "units_per_district": 50.1
+  },
+  "RI": {
+   "districts": 75,
+   "tol": 0.05,
+   "units_per_district": 10.6
+  },
+  "SC": {
+   "districts": 124,
+   "tol": 0.01,
+   "units_per_district": 27.5
+  },
+  "TN": {
+   "districts": 99,
+   "tol": 0.01,
+   "units_per_district": 46.1
+  },
+  "TX": {
+   "districts": 150,
+   "tol": 0.01,
+   "units_per_district": 124.3
+  },
+  "UT": {
+   "districts": 75,
+   "tol": 0.05,
+   "units_per_district": 26.9
+  },
+  "VA": {
+   "districts": 100,
+   "tol": 0.01,
+   "units_per_district": 59.6
+  },
+  "VT": {
+   "districts": 150,
+   "tol": null,
+   "units_per_district": 3.7,
+   "why": "block groups too coarse even at 5%; needs Census blocks"
+  },
+  "WV": {
+   "districts": 100,
+   "tol": 0.05,
+   "units_per_district": 16.4
+  },
+  "WY": {
+   "districts": 62,
+   "tol": null,
+   "units_per_district": 7.4,
+   "why": "block groups too coarse even at 5%; needs Census blocks"
+  }
+ },
  "senate": {
   "AK": {
    "districts": 20,
