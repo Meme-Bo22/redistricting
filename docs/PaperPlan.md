@@ -67,6 +67,13 @@ Lead with Paper 1. It uses results we mostly have, and it does not depend on fix
 3. **Authorship and venue.** Who writes, and whether the repo owner is a co-author. Paper 1 suits political methods journals; Paper 2 suits algorithmic-fairness venues.
 4. **Scope.** Congress only for the papers (cleanest), or include legislatures (bigger, but more convergence work).
 
+### Decided (2026-12-11, the owner)
+
+1. Race data: **measure only.** Add voting-age population by race and report majority-minority and opportunity district counts for every ensemble and consensus map. Nothing is optimised for race. This replaces the 2026-11-13 "no".
+2. Compute: **stay at 2 cores.** Accept the slower timeline.
+3. Authorship: **the repo owner (domattioli) is a full co-author.**
+4. Scope: **all states, congress and state legislatures.** Legislatures need their failed runs reconverged before they go in a paper.
+
 ## Risks
 
 - Someone has already published the national criteria-sensitivity study. Phase 0 checks this before any compute is spent.

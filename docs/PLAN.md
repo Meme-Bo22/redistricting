@@ -125,6 +125,7 @@ The [Social Connectedness Index](https://data.humdata.org/dataset/social-connect
 - Population rule for redrawn states: equal population, whole numbers of the 435 districts, or unconstrained? **Decided (2026-11-13): equal population.**
 - Raw or distance-adjusted SCI as the main criterion? Owner unsure; results: raw for whole states (adjusted sprawls), adjusted for districts (raw mostly restates compactness). Proposed: compute and show both; distance-adjusted as the default, because raw SCI mostly restates distance, which ReCom's compactness already rewards.
 - Add voting-age population by race so ensembles and SCI maps can be checked for Voting Rights Act effects? **Decided (2026-11-13): no.** The SCI caution about race still stands in the docs.
+- (added 2026-12-11) Paper decisions: race data measured only (reverses the 2026-11-13 "no" for measurement, nothing optimised for race), compute stays at 2 cores, domattioli is a full co-author, scope is all states for congress and legislatures. See `docs/PaperPlan.md`.
 
 ### Risks
 
