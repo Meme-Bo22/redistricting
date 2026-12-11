@@ -70,6 +70,8 @@ def job(st, variant, steps, burn, every, tol, seed, keep_maps=False, checkpoint=
     if base in ZIP_VARIANTS:  # added: weight edges inside one ZIP area, count ZIP splits
         z = json.loads((ROOT / "site" / "data" / "sci" / "zcta" / f"{st}.json").read_text(encoding="utf-8"))
         g.zcta = __import__("numpy").asarray(z["bg_zcta"], dtype="int64")
+    from .race import attach as race_attach  # added 2026-12-11: race measured only, never a rule
+    race_attach(g, st)
     if base in GEO_VARIANTS and g.k > 1:  # added: geography / community keep rules, plus their split statistics
         from .geo_layers import attach  # (at-large states have no layer files and nothing to sample)
         attach(g, st, GEO_VARIANTS[base][2])

@@ -367,6 +367,9 @@ def plan_stats(graph: Graph, labels, k: int, trees: bool = False) -> dict:
         out[f"{name}_splits"] = int(np.sum(np.bincount(gp // k) > 1))
     for name, flag in (getattr(graph, "edge_flags", None) or {}).items():  # added: district lines along flagged links
         out[f"{name}_cut_edges"] = int(np.sum((labels[e0] != labels[e1]) & np.asarray(flag)))
+    if getattr(graph, "race", None) is not None:  # added 2026-12-11: measured only, see redistricting_addons.race
+        from .race import district_stats
+        out["race"] = district_stats(graph.race, labels, k)
     for name, el in graph.elections.items():
         d = np.bincount(labels, weights=el["d"], minlength=k)
         r = np.bincount(labels, weights=el["r"], minlength=k)
@@ -418,6 +421,12 @@ def summarize(graph: Graph, samples: list[list[dict]], k: int) -> dict:
                 and x not in ("county_splits", "zip_splits")]:  # added: geo_layers statistics
         out[key] = {"histogram": _hist([s[key] for s in flat]), "quantiles": _q([s[key] for s in flat]),
                     "mean": round(float(np.mean([s[key] for s in flat])), 2)}
+    if flat and all("race" in s for s in flat):  # added 2026-12-11: race measured only (redistricting_addons.race)
+        out["race"] = {}
+        for grp in ("black", "hisp", "minority"):
+            sh = np.array([s["race"][grp] for s in flat])
+            out["race"][grp] = {"majority_districts_histogram": _hist([s["race"][f"mm_{grp}"] for s in flat]),
+                                "sorted_share_quantiles": [_q(sh[:, j]) for j in range(k)]}
     out["elections"] = {}
     for name, el in graph.elections.items():
         shares = np.array([s[name]["sorted_d_share"] for s in flat])
@@ -466,6 +475,9 @@ def reference(graph: Graph, labels, k: int, flat: list[dict]) -> dict:
                 and x in flat[0]]:  # added: geo_layers statistics
         out[key] = s[key]
         out[f"{key}_pct_at_or_below"] = _pct_at_or_below([f[key] for f in flat], s[key])
+    if "race" in s and "race" in flat[0]:  # added 2026-12-11: race measured only
+        out["race"] = {f"mm_{g}": {"value": s["race"][f"mm_{g}"], "pct_at_or_below": _pct_at_or_below(
+            [f["race"][f"mm_{g}"] for f in flat if "race" in f], s["race"][f"mm_{g}"])} for g in ("black", "hisp", "minority")}
     for name in graph.elections:
         seats = s[name]["seats_d"]
         out[name] = {"seats_d": seats,
