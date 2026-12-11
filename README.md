@@ -96,4 +96,6 @@ For agents: `redistricting_addons/sci.py` (data, score), `sci_districts.py` (opt
 
 **State senates (pilot):** the same neutral maps and consensus map for five state senates: Pennsylvania (50 seats), Michigan (38), Wisconsin (33), Colorado (35) and North Carolina (50). Files: `site/data/legislative/senate/`; code: `redistricting_addons/legislative.py`.
 
+**All state legislatures (added 2026-12-10):** neutral maps and consensus maps for 48 state senates, and state houses under way. Houses that use the senate districts get no separate map; houses that the law nests inside senate districts (8 states) are the senate consensus cut into equal pieces. Status, gaps and the queue: `docs/LEGISLATURES.md`. Idaho worked example for non-specialists: `docs/idaho/README.md`.
+
 **Official maps vs the consensus:** how much each enacted congressional map looks like what the neutral maps agree on (share of people in the same district, and a rank against the neutral maps themselves). Texas, Illinois and North Carolina are the least like the neutral maps; a low rank means unusual, not unlawful (Voting Rights Act districts rank low too). Table: `docs/OFFICIAL_VS_CONSENSUS.md`; code: `redistricting_addons/compare_official.py`.

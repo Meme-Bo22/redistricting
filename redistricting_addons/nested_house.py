@@ -13,7 +13,7 @@ For AI agents:
   consensus yet are listed and skipped; run again later.
 - Each senate district is split with random spanning-tree cuts (``ensemble.tree_seed`` on the district's own graph),
   first within 1% of equal pieces, else 5%, 10%, 20% (``split_tol`` records the widest used); of ``--tries`` splits the one with the fewest county splits, then the
-  fewest cut edges, is kept. ``legislative.NESTED_SPLIT`` holds the states and pieces; ``--all`` house runs skip them.
+  fewest cut edges, is kept (past 5% the most equal split wins first, to the nearest point; added 2026-12-10). ``legislative.NESTED_SPLIT`` holds the states and pieces; ``--all`` house runs skip them.
 """
 import argparse
 import json
@@ -60,7 +60,8 @@ def split_state(st, tries=40):
                     lab = tree_seed(sub, m, tol=tol, seed=1000 * d + s, tries=20)
                 except (RuntimeError, ValueError):
                     continue
-                sc = _score(sub, lab)
+                dev = np.abs(np.bincount(lab, weights=sub.pop, minlength=m) / (sub.pop.sum() / m) - 1).max()
+                sc = (round(float(dev), 2) if tol > 0.05 else 0.0, *_score(sub, lab))  # past 5%: closest to equal first (2026-12-10)
                 if best is None or sc < best[0]:
                     best = (sc, lab)
             if best is not None:
