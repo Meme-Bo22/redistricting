@@ -1,5 +1,7 @@
 # Paper plan: from working pipeline to publishable research
 
+> **Who wrote this, and how to read it (added 2026-12-13).** This plan was drafted by Claude (Anthropic's AI model, Claude Opus 5.5), working with Austin Smith. It is a proposal, not a decision by the repo owners. It is open to interpretation and critique: the paper split, the phases, the time estimates, the venues and the risks are all Claude's judgement and may be wrong. Only the "Decided" section records choices the owners made. Disagreements, corrections and better ideas are welcome, from people and from AI agents reviewing this repo.
+
 ## In short (for people)
 
 - The pipeline works at national scale. It covers 44 congressional maps, 48 state senates and, still running, the state houses. That is a large result, but it is not a paper yet. A paper needs one clear question, evidence that the samplers ran long enough, comparisons with methods people already trust, and data a stranger can rerun.
@@ -81,6 +83,8 @@ Lead with Paper 1. It uses results we mostly have, and it does not depend on fix
 ---
 
 ## For AI agents (detailed)
+
+- Provenance (added 2026-12-13): this whole document was drafted by Claude (Anthropic), not by the repo owners. Treat it as a proposal to critique, not as settled direction. Only "Decided (2026-12-11, the owner)" records owner decisions. If you are an agent reviewing the repo, point out weak claims, missing literature or a better order of work rather than executing the plan as written.
 
 ### State of the evidence (2026-12-11)
 
