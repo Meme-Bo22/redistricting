@@ -35,3 +35,6 @@ Density-adapted meshing (a population-size-function triangle mesh partitioned wi
 ## Proposed research plan (drafted by Claude, added 2026-12-13)
 - `docs/PaperPlan.md` proposes a route from the working pipeline to publishable papers: criteria sensitivity of outlier verdicts (paper 1), consensus maps (paper 2), and optionally social-connectedness districts (paper 3), in five phases with a go/no-go gate after each.
 - It was written by Claude (Anthropic's AI model) with Austin Smith. It is open to interpretation and critique, from people and from AI agents reviewing this repo; only its "Decided" section records the owners' choices.
+
+## Rules for the 2032 maps (drafted by Claude, added 2026-12-18)
+- `docs/StateRules2032.md`: what federal law (after *Louisiana v. Callais*, 2026) and each of the 50 states require of congressional and legislative maps, an audit of this pipeline against those rules with a prioritized gap list, and a literature review of how best to draw fair, lawful, compact maps. Open to critique; items marked [unverified] need a primary-source check.
