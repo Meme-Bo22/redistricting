@@ -49,6 +49,17 @@ Q = 1e7  # vertex quantisation (1e-7 degrees, about 1 cm)
 
 def boundary_files() -> tuple[Path, Path, Path]:
     """Paths to the .shp, .shx and .dbf of the 2020 block-group boundary file, downloading it once."""
+    from . import census_year  # added 2026-12-18: another census year via $REDISTRICTING_CENSUS_YEAR
+    if census_year.year() != 2020:
+        s = census_year.src("bg_shapes")
+        z = cenpop.fetch(s["url"], cenpop.cache_dir() / (s["name"] + ".zip"), s["sha256"], timeout=900)
+        d = cenpop.cache_dir() / f"cb_bg_{census_year.year()}"
+        stem = d / s["name"]
+        if not all((stem.with_suffix(x)).exists() for x in (".shp", ".shx", ".dbf")):
+            d.mkdir(parents=True, exist_ok=True)
+            with zipfile.ZipFile(z) as zf:
+                zf.extractall(d)
+        return stem.with_suffix(".shp"), stem.with_suffix(".shx"), stem.with_suffix(".dbf")
     z = cenpop.fetch(URL, cenpop.cache_dir() / "cb_2020_us_bg_500k.zip", SHA256, timeout=900)
     d = cenpop.cache_dir() / "cb_bg"
     stem = d / "cb_2020_us_bg_500k"

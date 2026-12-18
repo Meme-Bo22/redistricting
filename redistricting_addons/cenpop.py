@@ -55,6 +55,10 @@ def fetch(url: str, dest: Path, sha256: str | None = None, timeout: int = 300) -
 
 def path() -> Path:
     """Path to the official 2020 file, downloading it on first use."""
+    from . import census_year  # added 2026-12-18: another census year via $REDISTRICTING_CENSUS_YEAR
+    if census_year.year() != 2020:
+        s = census_year.src("cenpop")
+        return fetch(s["url"], cache_dir() / s["name"], s["sha256"])
     return fetch(URL, cache_dir() / NAME, SHA256)
 
 

@@ -59,9 +59,15 @@ Q = 1e7
 
 def block_files(fips: str) -> tuple[Path, Path, Path, str]:
     d = cenpop.cache_dir() / "blocks"
-    z = cenpop.fetch(URL.format(fips=fips), d / f"tl_2020_{fips}_tabblock20.zip", None, timeout=1800)
+    from . import census_year  # added 2026-12-18: another census year via $REDISTRICTING_CENSUS_YEAR
+    if census_year.year() != 2020:
+        url, name = census_year.fmt("blocks", fips=fips)
+        z = cenpop.fetch(url, d / f"{name}.zip", None, timeout=1800)
+        stem = d / f"t{fips}_{census_year.year()}" / name
+    else:
+        z = cenpop.fetch(URL.format(fips=fips), d / f"tl_2020_{fips}_tabblock20.zip", None, timeout=1800)
+        stem = d / f"t{fips}" / f"tl_2020_{fips}_tabblock20"
     sha = hashlib.sha256(z.read_bytes()).hexdigest()
-    stem = d / f"t{fips}" / f"tl_2020_{fips}_tabblock20"
     if not all(stem.with_suffix(s).exists() for s in (".shp", ".shx", ".dbf")):
         with zipfile.ZipFile(z) as zf:
             for name in zf.namelist():
